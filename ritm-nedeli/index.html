@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Ежедневник «Ритм недели» — планирование задач, расписание и итоги дня.">
+  <title>Ритм недели — ежедневник</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar" aria-label="Навигация ежедневника">
+    <header class="identity"><img class="brand-mark" src="assets/logo.png" width="32" height="32" alt="Знак в виде волны"><strong>Ритм недели</strong></header>
+    <nav class="navigation" aria-label="Режим просмотра">
+      <button type="button" data-view="day" aria-pressed="true">День</button>
+      <button type="button" data-view="week" aria-pressed="false">Неделя</button>
+    </nav>
+    <button type="button" id="calendar-toggle" aria-controls="calendar-panel" aria-expanded="false">Открыть календарь</button>
+    <section class="calendar" id="calendar-panel" aria-label="Календарь">
+      <div class="calendar-title"><strong id="month-label"></strong><div class="compact-arrows"><button id="month-prev" type="button" aria-label="Предыдущий месяц">‹</button><button id="month-next" type="button" aria-label="Следующий месяц">›</button></div></div>
+      <div class="calendar-grid" id="calendar-grid"></div>
+    </section>
+    <details class="how">
+      <summary>Как пользоваться</summary>
+      <p>В понедельник задай цель недели. Каждый день выбери до трёх приоритетов и выдели для них время. Вечером запиши итог, в воскресенье подведи итог недели.</p>
+      <p>Цикл повторяется. За счёт плана и факта видно, какие задачи занимают больше времени и что пора перенести.</p>
+    </details>
+    <div class="sidebar-footer"><button type="button" id="download">Скачать записи CSV</button><p>Боровой Сергей · ИИ-26-1</p></div>
+  </aside>
+  <main>
+    <header class="toolbar">
+      <div class="date-controls"><button type="button" class="icon-button" id="period-prev" aria-label="Предыдущий день">‹</button><button type="button" class="icon-button" id="period-next" aria-label="Следующий день">›</button><button type="button" class="small-button" id="today">Сегодня</button></div>
+      <div class="toolbar-right"><div class="segmented" aria-label="Данные"><button type="button" id="sample-toggle" aria-pressed="true">Пример</button><button type="button" id="personal-toggle" aria-pressed="false">Мои записи</button></div><button type="button" id="primary-add" class="primary"><span aria-hidden="true">+</span> Задача</button></div>
+    </header>
+    <div class="workspace">
+      <header class="page-head"><p id="date-eyebrow" class="eyebrow"></p><h1 id="date-title"></h1></header>
+      <nav id="week-strip" class="week-strip" aria-label="Дни недели"></nav>
+      <section id="day-view" class="day-grid" aria-label="День">
+        <div class="column">
+          <section class="panel agenda"><div class="panel-head"><h2>Расписание</h2><button type="button" class="quiet" id="add-agenda">+ В расписание</button></div><div id="agenda-list"></div></section>
+          <section class="panel journal"><div class="panel-head"><h2>Итог дня</h2><span class="save-label" id="save-label" aria-live="polite"></span></div><textarea id="reflection" rows="4" aria-label="Итог дня" placeholder="Запиши маленькую победу или причину переноса"></textarea></section>
+        </div>
+        <div class="column">
+          <section class="panel priorities"><div class="panel-head"><div><h2>Задачи дня</h2><p id="task-count"></p></div><button type="button" class="quiet" id="add-priority">+ Добавить</button></div><div class="progress-track"><progress id="day-progress" value="0" max="1" aria-label="Выполнение приоритетов"></progress><span class="progress-fill" id="day-progress-fill" aria-hidden="true"></span></div><div id="task-list"></div></section>
+          <section class="panel wellness"><div class="panel-head"><h2>Самочувствие</h2></div><div class="wellness-fields"><label>Сон, ч<input id="sleep" type="number" min="0" max="24" step="0.5" placeholder="—"></label><label>Движение, мин<input id="movement" type="number" min="0" max="1440" placeholder="—"></label><label>Энергия, 1–5<select id="energy"><option value="">—</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label></div></section>
+          <section class="panel week-focus"><div class="panel-head"><div><h2>Цель недели</h2><p id="goal-range"></p></div></div><textarea id="day-goal" rows="2" aria-label="Цель недели" placeholder="Какого результата хочешь достичь?"></textarea></section>
+        </div>
+      </section>
+      <section id="week-view" hidden aria-label="Неделя">
+        <div class="week-layout">
+          <section class="panel"><div class="panel-head"><h2>Цель и шаги</h2></div><label class="field">Цель недели<textarea id="week-goal" rows="2"></textarea></label><label class="field">Шаги к цели<textarea id="week-steps" rows="4"></textarea></label></section>
+          <section class="panel"><div class="panel-head"><div><h2>Разбор недели</h2><p id="week-stat"></p></div></div><label class="field">Награда за результат<input id="week-reward" type="text"></label><label class="field">Что получилось и что изменить<textarea id="week-review" rows="4"></textarea></label></section>
+        </div>
+        <section class="panel week-overview"><div class="panel-head"><h2>План по дням</h2></div><div id="week-overview"></div></section>
+      </section>
+    </div>
+  </main>
+</div>
+<dialog id="task-dialog">
+  <form id="task-form">
+    <header class="dialog-head"><h2 id="dialog-title">Новая задача</h2><button type="button" id="close-dialog" class="icon-button" aria-label="Закрыть">×</button></header>
+    <label class="field">Название<input id="task-name" maxlength="110" required></label>
+    <div class="dialog-grid"><label class="field">Дата<input id="task-date" type="date" required></label><label class="field">Начало<input id="task-start" type="time"></label></div>
+    <div class="dialog-grid"><label class="field">План, мин<input id="task-plan" type="number" min="0" max="1440"></label><label class="field">Факт, мин<input id="task-fact" type="number" min="0" max="1440"></label></div>
+    <label class="field">Категория<select id="task-category"><option>Учёба</option><option>Проект</option><option>Личное</option><option>Отдых</option><option>Резерв</option></select></label>
+    <label class="check-field"><input id="task-priority" type="checkbox"> Приоритет дня</label>
+    <p id="task-error" class="task-error" role="alert" hidden></p>
+    <footer class="dialog-actions"><button id="delete-task" type="button" class="quiet" hidden>Удалить</button><button type="button" id="cancel-task" class="small-button">Отмена</button><button type="submit" class="primary">Сохранить</button></footer>
+  </form>
+</dialog>
+</body>
+</html>

@@ -1,930 +1,449 @@
 <!DOCTYPE html>
 <html lang="ru">
+
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>VitaFlow | Мобильный PWA Трекер</title>
-    <!-- Подключение Tailwind CSS CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Подключение иконок Lucide -->
-    <script src="https://unpkg.com/lucide@latest"></script>
-    
-    <!-- Настройка шрифта Inter и кастомные цвета -->
-    <style>
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
-        
-        /* 1. Дефолтная (Темная/Зеленая) Тема */
-        :root {
-            /* Базовые цвета */
-            --color-primary: #4CAF50; /* Зеленый - Рост, Спокойствие */
-            --color-accent: #FF7043; /* Оранжевый - Энергия, Стрик */
-            --color-bg-dark: #0B0D11; 
-            --color-bg-light: #032401; 
-            --color-text-base: #FFFFFF; 
-            --color-text-secondary: rgba(255, 255, 255, 0.7);
-            --color-card-bg-base: rgba(255, 255, 255, 0.08);
-            --color-card-border: rgba(255, 255, 255, 0.15); 
-            --bg-gradient: radial-gradient(at 0% 0%, var(--color-bg-light) 0%, var(--color-bg-dark) 80%);
-            /* Цвет для выполненных привычек */
-            --color-habit-done: #34D399; /* Изумрудный для успеха */
-        }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Лонсви — Full-Stack & Desktop разработчик, AI-инженер</title>
+  <meta name="description"
+    content="Портфолио Сергея (lonsvi): десктопные и мобильные приложения, локальные ИИ-инструменты, веб-сервисы, ГИС-автоматизация, геймдев и саунд-дизайн." />
+  <meta name="theme-color" content="#050505" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#f5f5f5" media="(prefers-color-scheme: light)" />
 
-        /* 2. Синяя Тема (Класс .blue-theme) - Темная, спокойная */
-        .blue-theme {
-            --color-primary: #58C9F8; /* Голубой */
-            --color-accent: #FF7043; /* Оранжевый остается для XP */
-            --color-bg-dark: #0F172A; /* Сине-темный фон */
-            --color-bg-light: #0d2957; /* Светлее для градиента */
-            --bg-gradient: radial-gradient(at 0% 0%, var(--color-bg-light) 0%, var(--color-bg-dark) 80%);
-            --color-habit-done: #38BDF8; /* Голубой для успеха */
-        }
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://lonsvi.github.io/" />
+  <meta property="og:title" content="Лонсви — Full-Stack & Desktop разработчик, AI-инженер" />
+  <meta property="og:description"
+    content="Проекты на C#, WPF, Kotlin, Python, TypeScript и локальных LLM. От медицинских ассистентов и ГИС до визуальных новелл." />
+  <meta property="og:image" content="https://lonsvi.github.io/assets/og.png" />
 
-        /* 3. Розовая Тема (Класс .pink-theme) - Светлая, выраженный глазоморфизм */
-        .pink-theme {
-            /* Светлые цвета */
-            --color-primary: #D81B60; /* Яркий малиновый */
-            --color-accent: #8E24AA; /* Фиолетовый акцент */
-            --color-bg-dark: #5f4c5a; /* Светлый фон */
-            --color-bg-light: #381826; /* Белый для градиента */
-            --color-text-base: #333333; /* Темный текст */
-            --color-text-secondary: rgba(51, 51, 51, 0.7);
-            
-            /* Плашки с розовым оттенком и сильным стеклом */
-            --color-card-bg-base: rgba(255, 192, 203, 0.4); /* Полупрозрачный розовый */
-            --color-card-border: rgba(216, 27, 96, 0.3); /* Более выраженная обводка */
-            --bg-gradient: radial-gradient(at 100% 100%, var(--color-bg-light) 0%, var(--color-bg-dark) 80%); /* Градиент снизу */
-            --color-habit-done: #D81B60; /* Малиновый для успеха */
-        }
-        
-        /* 4. Общий стиль */
-        body {
-            font-family: 'Inter', sans-serif;
-            background: var(--color-bg-dark);
-            color: var(--color-text-base);
-            min-height: 100vh;
-            overflow-x: hidden;
-            position: relative;
-            background-image: var(--bg-gradient);
-            background-size: 400% 400%;
-            animation: gradient-shift 10s ease infinite;
-        }
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;500;600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet" />
 
-        /* Анимация градиента */
-        @keyframes gradient-shift {
-            0% { background-position: 0% 50%; }
-            50% { background-position: 100% 50%; }
-            100% { background-position: 0% 50%; }
+  <script>
+    (() => {
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const queryTheme = params.get('theme');
+        if (queryTheme === 'light' || queryTheme === 'dark') {
+          document.documentElement.dataset.theme = queryTheme;
+          localStorage.setItem('lonsvi-theme', queryTheme);
+          return;
         }
+        const saved = localStorage.getItem('lonsvi-theme');
+        const prefersLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
+        const theme = saved === 'light' || saved === 'dark' ? saved : (prefersLight ? 'light' : 'dark');
+        document.documentElement.dataset.theme = theme;
+      } catch (_) {
+        document.documentElement.dataset.theme = 'dark';
+      }
+    })();
+  </script>
 
-        /* 5. Глазоморфизм (Glassmorphism) */
-        .glass-card {
-            background-color: var(--color-card-bg-base); /* Фон из переменной */
-            backdrop-filter: blur(14px); /* Усиленное размытие */
-            border: 1px solid var(--color-card-border); /* Тонкая обводка из переменной */
-            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15); /* Мягкая тень */
-            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
-        }
-        .glass-card:hover {
-            background-color: var(--color-card-bg-base); /* Фон при ховере */
-            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.25);
-            transform: translateY(-2px);
-        }
-        .glass-text-secondary {
-            color: var(--color-text-secondary);
-        }
-        
-        /* 6. Анимация падающих звезд */
-        .star {
-            position: absolute;
-            width: 1px;
-            height: 1px;
-            background: rgba(255, 255, 255, 0.8);
-            border-radius: 50%;
-            pointer-events: none;
-            opacity: 0;
-            animation: falling linear infinite;
-        }
-
-        @keyframes falling {
-            0% { transform: translateY(-5vh) translateX(-10vw); opacity: 0; }
-            10% { opacity: 1; }
-            90% { opacity: 1; }
-            100% { transform: translateY(105vh) translateX(10vw); opacity: 0; }
-        }
-
-        /* 7. Круговая диаграмма воды (Conic Gradient) */
-        .water-progress-circle {
-            --progress-angle: 0deg;
-            width: 120px;
-            height: 120px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            position: relative;
-            border-radius: 50%;
-            background: conic-gradient(
-                var(--color-primary) 0%,
-                var(--color-primary) var(--progress-angle),
-                var(--color-card-bg-base) var(--progress-angle), 
-                var(--color-card-bg-base) 360deg
-            );
-            transition: background 0.7s ease-in-out;
-        }
-
-        .water-inner-circle {
-            width: 91.666667%; 
-            height: 91.666667%;
-            border-radius: 9999px;
-            background-color: rgba(11, 13, 17, 0.6); 
-            backdrop-filter: blur(10px);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-        }
-        .pink-theme .water-inner-circle {
-            background-color: rgba(255, 255, 255, 0.6);
-        }
-
-        
-        /* 8. Кастомный Bottom Nav Bar с выступом */
-        .bottom-nav {
-            height: 64px;
-        }
-        .nav-item-plus {
-            width: 56px;
-            height: 56px;
-            bottom: 16px;
-            background: linear-gradient(135deg, var(--color-primary), var(--color-accent));
-            box-shadow: 0 4px 15px var(--color-primary);
-        }
-        
-        .nav-item-active {
-            color: var(--color-primary);
-        }
-
-        /* Стиль для кнопки выполнения привычки */
-        .habit-toggle {
-            transition: background-color 0.3s, transform 0.1s;
-        }
-        .habit-toggle:active {
-            transform: scale(0.95);
-        }
-        /* Невыполненная привычка */
-        .habit-toggle:not(.done) {
-            background-color: transparent;
-            border: 2px solid var(--color-text-secondary);
-        }
-        /* Выполненная привычка */
-        .habit-toggle.done {
-            background-color: var(--color-habit-done);
-            border: 2px solid var(--color-habit-done);
-        }
-    </style>
+  <link rel="stylesheet" href="./css/style.css" />
 </head>
-<body class="max-w-md mx-auto relative p-0 overflow-y-auto">
 
-    <!-- Контейнер для падающих звезд -->
-    <div id="star-container" class="fixed inset-0 w-full h-full pointer-events-none z-0 overflow-hidden"></div>
+<body>
+  <!-- Single architectural drawing grid (base + cursor-masked ::after) -->
+  <div class="page-grid" id="pageGrid" aria-hidden="true"></div>
 
-    <!-- Основной контент (z-10) -->
-    <div class="relative z-10 min-h-screen pb-[80px]">
+  <!-- Floating Liquid Glass Dock -->
+  <header class="dock-wrap">
+    <nav class="dock glass" aria-label="Основная навигация">
+      <a class="dock__brand" href="#top" aria-label="Наверх — lonsvi">
+        <img class="dock__logo" src="./assets/favicon.svg" alt="" width="24" height="24" aria-hidden="true" />
+        <span>lonsvi</span>
+      </a>
 
-        <!-- -------------------- -->
-        <!-- 1. Хедер (Верхний блок) -->
-        <!-- -------------------- -->
-        <header class="sticky top-0 p-4 pt-6 flex justify-between items-center glass-card z-20 mx-2 mt-2 rounded-xl">
-            <div class="flex items-center space-x-3">
-                <div class="font-extrabold text-xl tracking-wider" style="color: var(--color-primary);">VitaFlow</div>
-                <div id="user-streak" class="text-xs font-semibold px-2 py-0.5 rounded-full border transition duration-300 transform active:scale-95" style="border-color: var(--color-accent); color: var(--color-accent);">
-                    🔥 0 Стрик
-                </div>
+      <ul class="dock__links">
+        <li><a href="#directions">Направления</a></li>
+        <li><a href="#projects">Проекты</a></li>
+        <li><a href="#about">Обо мне</a></li>
+        <li><a href="#contact">Контакты</a></li>
+      </ul>
+
+      <button type="button" class="theme-toggle" id="themeToggle" aria-label="Переключить тему оформления"
+        title="Сменить тему">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path
+            d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41">
+          </path>
+        </svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M20.35 15.35A9 9 0 0 1 8.65 3.65a9 9 0 1 0 11.7 11.7Z"></path>
+        </svg>
+      </button>
+      <span class="dock__progress" id="scrollProgress" aria-hidden="true"></span>
+    </nav>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero container">
+      <div class="hero__meta">
+        <span>Сергей — lonsvi</span>
+        <span>Портфолио / <span data-count="projects">17</span> проектов</span>
+        <span class="status-live">Open to collaborations</span>
+      </div>
+
+      <div class="hero__grid">
+        <div class="hero__main">
+          <h1 class="hero__title"><span class="hero-reveal">Лонсви</span></h1>
+
+          <div class="hero__lead-row hero-stagger">
+            <span class="mono-label">01 // Профиль</span>
+            <p class="hero__subtitle">
+              Full-Stack &amp; Desktop разработчик, AI-инженер. Создаю десктопные и мобильные приложения, локальные
+              ИИ-инструменты, веб-сервисы и системы автоматизации.
+            </p>
+          </div>
+
+          <p class="hero__stack hero-stagger">
+            C# / .NET / WPF / Kotlin / Jetpack Compose / Python / TypeScript / React / Ollama / PHP
+          </p>
+
+          <div class="hero__actions hero-stagger">
+            <a class="btn btn--primary" href="#projects" data-spotlight>
+              <span>Смотреть проекты</span>
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
+                stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 10h12M11 5l5 5-5 5"></path>
+              </svg>
+            </a>
+            <a class="link-editorial" href="#contact">
+              <span>Связаться</span>
+              <span class="link-editorial__arrow" aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="hero-stack" id="heroStack" data-reveal>
+          <span class="crosshair crosshair--tl" aria-hidden="true">+</span>
+          <span class="crosshair crosshair--tr" aria-hidden="true">+</span>
+          <span class="crosshair crosshair--bl" aria-hidden="true">+</span>
+          <span class="crosshair crosshair--br" aria-hidden="true">+</span>
+
+          <div class="hero-stack__inner">
+            <button type="button" class="stage-fig stage-fig--back-left" data-open-project="loncontext-v2"
+              aria-label="Открыть LonContext v2">
+              <span class="stage-fig__cap">FIG.02 — LonContext</span>
+              <div class="stage-fig__frame">
+                <img src="./assets/projects/loncontext/sheet-buildings.webp" alt="LonContext v2" loading="eager"
+                  decoding="async" />
+              </div>
+            </button>
+
+            <button type="button" class="stage-fig stage-fig--back-right" data-open-project="between-the-lines"
+              aria-label="Открыть Between the lines">
+              <span class="stage-fig__cap">FIG.03 — Between the lines</span>
+              <div class="stage-fig__frame">
+                <img src="./assets/projects/between-the-lines/bg-night.webp" alt="Between the lines" loading="eager"
+                  decoding="async" />
+              </div>
+            </button>
+
+            <button type="button" class="stage-fig stage-fig--front" data-open-project="trace"
+              aria-label="Открыть Trace">
+              <span class="stage-fig__cap">FIG.01 — Trace</span>
+              <div class="stage-fig__frame stage-fig__frame--phone">
+                <img src="./assets/projects/trace/analytics.webp" alt="Trace" loading="eager" decoding="async" />
+              </div>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Directions Accordion -->
+    <section id="directions" class="section container">
+      <div class="section__head" data-reveal>
+        <div class="section__aside">
+          <span class="mono-label">02 // Направления</span>
+        </div>
+        <div class="section__main-head">
+          <h2 class="section__title">Инженерия и творчество</h2>
+          <p class="section__desc">Пять областей, в которых я пишу код: от нативных клиентов до ГИС-утилит и звука.</p>
+        </div>
+      </div>
+
+      <ul class="directions" id="directions-list" data-reveal-group>
+        <li class="dir is-open" data-reveal>
+          <button type="button" class="dir__head" aria-expanded="true" aria-controls="dir-panel-01">
+            <span class="dir__idx">01</span>
+            <span class="dir__title">Desktop &amp; Mobile разработка</span>
+            <span class="dir__meta">C# · WPF · .NET 10 · Kotlin · Compose</span>
+            <span class="dir__plus" aria-hidden="true">+</span>
+          </button>
+          <div class="dir__panel" id="dir-panel-01">
+            <div class="dir__panel-inner">
+              <div class="dir__content">
+                <p class="dir__desc">
+                  Нативные Windows-клиенты в эстетике Fluent Design и Glassmorphism, а также Android-приложения на
+                  Kotlin и Jetpack Compose с офлайн-базой Room.
+                </p>
+                <div class="dir__projects"
+                  data-dir-projects="trace, lonix, bsu-schedule, glassmorphism-calculator, chats-p2p, sqworgram"></div>
+              </div>
             </div>
-            <div class="flex items-center space-x-3">
-                <div class="text-right glass-text-secondary">
-                    <div class="text-sm font-medium">Уровень</div>
-                    <div id="user-level" class="text-lg font-bold" style="color: var(--color-accent);">1</div>
-                </div>
-                <img src="https://placehold.co/40x40/4CAF50/FFFFFF?text=A" alt="Аватар" class="w-10 h-10 rounded-full border-2 cursor-pointer transition duration-300 hover:scale-105 active:scale-95" style="border-color: var(--color-primary);">
+          </div>
+        </li>
+
+        <li class="dir" data-reveal>
+          <button type="button" class="dir__head" aria-expanded="false" aria-controls="dir-panel-02">
+            <span class="dir__idx">02</span>
+            <span class="dir__title">Локальный ИИ и автоматизация</span>
+            <span class="dir__meta">Ollama · llama.cpp · SQLite · 152-ФЗ</span>
+            <span class="dir__plus" aria-hidden="true">+</span>
+          </button>
+          <div class="dir__panel" id="dir-panel-02">
+            <div class="dir__panel-inner">
+              <div class="dir__content">
+                <p class="dir__desc">
+                  Системы на базе локальных языковых моделей без отправки данных в облако: корпоративный ассистент
+                  клиники с защитой по 152-ФЗ и офлайн-переводчик с фоновым вотчером.
+                </p>
+                <div class="dir__projects" data-dir-projects="dr-alex-edge, ai-translator"></div>
+              </div>
             </div>
+          </div>
+        </li>
+
+        <li class="dir" data-reveal>
+          <button type="button" class="dir__head" aria-expanded="false" aria-controls="dir-panel-03">
+            <span class="dir__idx">03</span>
+            <span class="dir__title">Веб-разработка</span>
+            <span class="dir__meta">TypeScript · JS · PWA · WordPress · MODX</span>
+            <span class="dir__plus" aria-hidden="true">+</span>
+          </button>
+          <div class="dir__panel" id="dir-panel-03">
+            <div class="dir__panel-inner">
+              <div class="dir__content">
+                <p class="dir__desc">
+                  От PWA-трекеров, браузерных расширений и инструментов оптимизации до коммерческих сайтов на WordPress
+                  и MODX под ключ.
+                </p>
+                <div class="dir__projects" data-dir-projects="optigost, ritm-nedeli, bgu-redesign, vitaflow, commercial-web"></div>
+              </div>
+            </div>
+          </div>
+        </li>
+
+        <li class="dir" data-reveal>
+          <button type="button" class="dir__head" aria-expanded="false" aria-controls="dir-panel-04">
+            <span class="dir__idx">04</span>
+            <span class="dir__title">Инженерные и ГИС-инструменты</span>
+            <span class="dir__meta">Python · GeoJSON · Vector · ONNX OCR</span>
+            <span class="dir__plus" aria-hidden="true">+</span>
+          </button>
+          <div class="dir__panel" id="dir-panel-04">
+            <div class="dir__panel-inner">
+              <div class="dir__content">
+                <p class="dir__desc">
+                  Генерация векторных градостроительных схем и клиент-серверная геопривязка кадастровых планов через
+                  компьютерное зрение и OCR.
+                </p>
+                <div class="dir__projects" data-dir-projects="loncontext-v2, ai-cadastre"></div>
+              </div>
+            </div>
+          </div>
+        </li>
+
+        <li class="dir" data-reveal>
+          <button type="button" class="dir__head" aria-expanded="false" aria-controls="dir-panel-05">
+            <span class="dir__idx">05</span>
+            <span class="dir__title">Геймдев, музыка и 3D</span>
+            <span class="dir__meta">GameDev · FL Studio · ComfyUI · 3D</span>
+            <span class="dir__plus" aria-hidden="true">+</span>
+          </button>
+          <div class="dir__panel" id="dir-panel-05">
+            <div class="dir__panel-inner">
+              <div class="dir__content">
+                <p class="dir__desc">
+                  Собственная визуальная новелла, написание битов и сведение в FL Studio, локальный генеративный арт и
+                  3D-печать прототипов.
+                </p>
+                <div class="dir__projects" data-dir-projects="between-the-lines, music-production, generative-3d"></div>
+              </div>
+            </div>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <!-- Projects Showcase -->
+    <section id="projects" class="section container">
+      <div class="section__head" data-reveal>
+        <div class="section__aside">
+          <span class="mono-label">03 // Стартапы</span>
+        </div>
+        <div class="section__main-head">
+          <h2 class="section__title">Мои стартапы</h2>
+          <p class="section__desc">Разработки, которые я довожу до продукта. Карточка открывает разбор: проблема, решение, результат.</p>
+        </div>
+      </div>
+
+      <div class="filters-wrap" data-reveal>
+        <div class="filters glass" id="filterBar" role="tablist" aria-label="Фильтр проектов по категориям"
+          data-spotlight>
+          <span class="filters__thumb" id="filterThumb" aria-hidden="true"></span>
+        </div>
+      </div>
+
+      <div class="works" id="projectsGrid" aria-live="polite">
+        <!-- Project cells rendered by js/app.js -->
+      </div>
+    </section>
+
+    <!-- About -->
+    <section id="about" class="section container">
+      <div class="section__head" data-reveal>
+        <div class="section__aside">
+          <span class="mono-label">04 // Обо мне</span>
+        </div>
+        <div class="section__main-head">
+          <h2 class="section__title">Бэкграунд</h2>
+        </div>
+      </div>
+
+      <div class="about-grid">
+        <div class="about-copy" data-reveal>
+          <p class="about-copy__lead">
+            Разрабатываю прикладной софт, объединяющий аккуратный интерфейс и практическую автоматизацию — от
+            медицинских локальных ассистентов и Android-трекеров до векторных ГИС-утилит и коммерческих веб-проектов.
+          </p>
+          <p class="about-copy__text">
+            В работе придерживаюсь принципа автономности: предпочитаю понимать весь стек целиком — от
+            XAML/Compose-разметки и вёрстки до локального инференса моделей, SQLite и серверного деплоя.
+          </p>
+        </div>
+
+        <ol class="timeline" aria-label="Образование и опыт" data-reveal-group>
+          <li class="timeline__row" data-reveal>
+            <span class="timeline__tag">БГУ</span>
+            <div class="timeline__body">
+              <h3>Системы искусственного интеллекта</h3>
+              <p>Студент Байкальского государственного университета, направление «Системы искусственного интеллекта».</p>
+            </div>
+          </li>
+          <li class="timeline__row" data-reveal>
+            <span class="timeline__tag">СПО</span>
+            <div class="timeline__body">
+              <h3>Информационные системы и программирование</h3>
+              <p>Выпускник СПО; дипломный проект лёг в основу локального AI-ассистента Dr.Alex Edge.</p>
+            </div>
+          </li>
+          <li class="timeline__row" data-reveal>
+            <span class="timeline__tag">Коммерция</span>
+            <div class="timeline__body">
+              <h3>Коммерческая веб-разработка</h3>
+              <p>Полный цикл создания, доработки, фронтенд-сборки и переноса сайтов на WordPress (ACF) и MODX Evolution.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="section container">
+      <div class="section__head" data-reveal>
+        <div class="section__aside">
+          <span class="mono-label">05 // Контакты</span>
+        </div>
+        <div class="section__main-head">
+          <a class="contact-hero" href="https://t.me/lonsvi" target="_blank" rel="noopener noreferrer">
+            <span class="contact-hero__text">Написать в Telegram</span>
+            <span class="contact-hero__arrow" aria-hidden="true">↗</span>
+          </a>
+
+          <ul class="contact-list" data-reveal-group>
+            <li data-reveal>
+              <a class="contact-row" href="https://t.me/lonsvi" target="_blank" rel="noopener noreferrer">
+                <span class="contact-row__label">Telegram</span>
+                <span class="contact-row__value">@lonsvi <span class="contact-row__arrow"
+                    aria-hidden="true">↗</span></span>
+              </a>
+            </li>
+            <li data-reveal>
+              <a class="contact-row" href="https://github.com/lonsvi" target="_blank" rel="noopener noreferrer">
+                <span class="contact-row__label">GitHub</span>
+                <span class="contact-row__value">github.com/lonsvi <span class="contact-row__arrow"
+                    aria-hidden="true">↗</span></span>
+              </a>
+            </li>
+            <li data-reveal>
+              <a class="contact-row" href="https://vk.com/lonsvi" target="_blank" rel="noopener noreferrer">
+                <span class="contact-row__label">VK</span>
+                <span class="contact-row__value">vk.com/lonsvi <span class="contact-row__arrow"
+                    aria-hidden="true">↗</span></span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer container">
+    <span class="footer__copy">© 2026 lonsvi</span>
+    <nav class="footer__links" aria-label="Ссылки в подвале">
+      <a href="https://github.com/lonsvi" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="https://vk.com/lonsvi" target="_blank" rel="noopener noreferrer">VK</a>
+      <a href="./ritm-nedeli/">Ритм недели ↗</a>
+      <a href="./vitaflow/">VitaFlow ↗</a>
+    </nav>
+  </footer>
+
+  <!-- Editorial Case Modal -->
+  <dialog class="modal glass" id="projectModal" aria-labelledby="modalTitle">
+    <div class="modal__shell">
+      <div class="modal__bar">
+        <div class="modal__badges" id="modalBadges"></div>
+        <button type="button" class="modal__close" id="modalClose" aria-label="Закрыть окно">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+            aria-hidden="true">
+            <path d="M18 6L6 18M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+
+      <div class="modal__body">
+        <header class="modal__header">
+          <h2 class="modal__title" id="modalTitle"></h2>
+          <p class="modal__subtitle" id="modalSubtitle"></p>
         </header>
 
-        <!-- -------------------- -->
-        <!-- 2. Контейнеры Вкладок -->
-        <!-- -------------------- -->
-        <main id="tab-content" class="p-2 space-y-4">
-            
-            <!-- Вкладка: Home/Дашборд (active by default) -->
-            <section id="tab-home" class="tab-view space-y-4">
-                
-                <!-- Блок XP и Уровня -->
-                <div class="glass-card p-3 rounded-xl transform active:scale-[0.98] cursor-pointer" onclick="alertMessage('Прогресс XP. Достигайте целей, чтобы получать опыт!')">
-                    <div class="flex justify-between items-center mb-2">
-                        <span class="text-sm font-medium glass-text-secondary">Текущий Уровень: <span id="xp-level-display" class="font-bold" style="color: var(--color-primary);">1</span></span>
-                        <span class="text-xs glass-text-secondary"><span id="xp-current">0</span>/<span id="xp-next-level">1000</span> XP</span>
-                    </div>
-                    <div class="relative h-2 rounded-full overflow-hidden" style="background-color: var(--color-card-border);">
-                        <div id="xp-progress-bar" class="absolute top-0 left-0 h-full rounded-full transition-all duration-700 ease-in-out" style="width: 0%; background: linear-gradient(90deg, var(--color-accent), var(--color-primary));"></div>
-                    </div>
-                </div>
+        <div class="modal__media" id="modalMedia"></div>
 
-                <!-- Блок Привычек -->
-                <div class="glass-card p-4 rounded-xl space-y-3">
-                    <h2 class="text-xl font-semibold flex items-center" style="color: var(--color-accent);">
-                        <i data-lucide="check-square" class="w-5 h-5 mr-2" style="color: var(--color-accent);"></i> Мои Привычки
-                    </h2>
-                    <div id="habits-list" class="space-y-3">
-                        <!-- Привычки будут вставлены сюда с помощью JS -->
-                    </div>
-                    <button onclick="alertMessage('Функция добавления привычек пока недоступна');" class="w-full text-center text-sm font-medium py-2 rounded-lg transition hover:opacity-80 active:scale-95" style="color: var(--color-primary); border: 1px dashed var(--color-card-border);">
-                        <i data-lucide="plus" class="w-4 h-4 inline mr-1"></i> Добавить новую привычку
-                    </button>
-                </div>
+        <p class="modal__summary" id="modalSummary"></p>
 
-                <!-- Карточка Воды -->
-                <div class="glass-card p-4 rounded-xl space-y-3">
-                    <h2 class="text-xl font-semibold flex items-center" style="color: var(--color-primary);">
-                        <i data-lucide="droplet" class="w-5 h-5 mr-2" style="color: var(--color-primary);"></i> Трекинг Воды
-                    </h2>
-                    <div class="flex flex-col items-center">
-                        <div id="water-progress-circle" class="water-progress-circle" style="--progress-angle: 0deg;">
-                            <div class="water-inner-circle">
-                                <span id="water-progress-text" class="text-2xl font-extrabold" style="color: var(--color-primary);">0%</span>
-                                <span class="text-xs glass-text-secondary">Выпито</span>
-                            </div>
-                        </div>
-                        <div class="text-lg mt-3">
-                            <span id="water-current-amount">0</span> мл / <span id="water-goal">2000</span> мл
-                        </div>
-                    </div>
-                    
-                    <!-- Кнопки быстрого добавления -->
-                    <div class="flex justify-around pt-2">
-                        <button onclick="addWater(250)" class="glass-card px-4 py-2 rounded-full text-sm font-medium hover:bg-white/10 active:scale-95 transition-all glass-text-secondary">
-                            +250 мл
-                        </button>
-                        <button onclick="addWater(500)" class="glass-card px-4 py-2 rounded-full text-sm font-medium hover:bg-white/10 active:scale-95 transition-all glass-text-secondary">
-                            +500 мл
-                        </button>
-                        <button onclick="addWater(750)" class="glass-card px-4 py-2 rounded-full text-sm font-medium hover:bg-white/10 active:scale-95 transition-all glass-text-secondary">
-                            +750 мл
-                        </button>
-                    </div>
-                </div>
-                
-                <!-- Мини-плитки Здоровья (Шаги, Пульс, Сон) -->
-                <div class="grid grid-cols-3 gap-3">
-                    <div class="glass-card p-3 rounded-xl text-center transform active:scale-[0.9] cursor-pointer">
-                        <i data-lucide="footprints" class="w-6 h-6 mx-auto text-blue-400"></i>
-                        <div class="text-lg font-bold mt-1" id="steps-amount">3 456</div>
-                        <div class="text-xs glass-text-secondary">Шагов</div>
-                    </div>
-                    <div class="glass-card p-3 rounded-xl text-center transform active:scale-[0.9] cursor-pointer">
-                        <i data-lucide="heart-pulse" class="w-6 h-6 mx-auto text-red-400"></i>
-                        <div class="text-lg font-bold mt-1" id="pulse-amount">72</div>
-                        <div class="text-xs glass-text-secondary">Пульс</div>
-                    </div>
-                    <div class="glass-card p-3 rounded-xl text-center transform active:scale-[0.9] cursor-pointer">
-                        <i data-lucide="moon" class="w-6 h-6 mx-auto text-indigo-400"></i>
-                        <div class="text-lg font-bold mt-1" id="sleep-amount">6 ч 45м</div>
-                        <div class="text-xs glass-text-secondary">Сон</div>
-                    </div>
-                </div>
-                
-                <!-- График Воды (Простой placeholder) -->
-                <div class="glass-card p-4 rounded-xl">
-                    <h2 class="text-xl font-semibold mb-3 glass-text-secondary">Недельный Трекинг Воды</h2>
-                    <div id="water-graph-placeholder" class="h-40 w-full flex items-end justify-around p-2 rounded-lg relative" style="background-color: var(--color-card-border);">
-                        <!-- Симуляция графика -->
-                        <div class="text-xs glass-text-secondary absolute top-2 right-2"></div>
-                        <div class="w-1/6 h-[50%] rounded-t-full transition-all duration-500" style="height: 50%; background-color: var(--color-primary);"></div>
-                        <div class="w-1/6 h-[80%] rounded-t-full transition-all duration-500" style="height: 80%; background-color: var(--color-primary);"></div>
-                        <div class="w-1/6 h-[30%] rounded-t-full transition-all duration-500" style="height: 30%; background-color: var(--color-primary);"></div>
-                        <div class="w-1/6 h-[90%] rounded-t-full transition-all duration-500" style="height: 90%; background-color: var(--color-primary);"></div>
-                    </div>
-                </div>
+        <div class="modal__sections" id="modalSections"></div>
 
-            </section>
-            
-            <!-- Вкладка: Поиск (Search) -->
-            <section id="tab-search" class="tab-view hidden space-y-4">
-                <h1 class="text-2xl font-bold">Поиск</h1>
-                <input type="text" placeholder="Искать привычки, рецепты, статьи..." class="w-full p-3 rounded-xl glass-card border-none bg-white/10 focus:ring-2 focus:outline-none placeholder-white/70" style="--tw-ring-color: var(--color-primary);">
-                
-                <!-- Результаты поиска -->
-                <div class="space-y-3">
-                    <div class="glass-card p-4 rounded-xl flex items-center space-x-3">
-                        <i data-lucide="book-open" class="w-5 h-5" style="color: var(--color-accent);"></i>
-                        <div>
-                            <div class="font-medium">Энциклопедия Здоровья: Сон</div>
-                            <div class="text-sm glass-text-secondary">Изучите, как правильно восстанавливаться, чтобы повысить уровень XP.</div>
-                        </div>
-                    </div>
-                    <div class="glass-card p-4 rounded-xl flex items-center space-x-3">
-                        <i data-lucide="soup" class="w-5 h-5" style="color: var(--color-primary);"></i>
-                        <div>
-                            <div class="font-medium">Рецепты на 1500 ккал (заглушка)</div>
-                            <div class="text-sm glass-text-secondary">Подборка для сбалансированного рациона с подсчетом КБЖУ.</div>
-                        </div>
-                    </div>
-                    <div class="glass-card p-4 rounded-xl flex items-center space-x-3">
-                        <i data-lucide="compass" class="w-5 h-5 text-purple-400"></i>
-                        <div>
-                            <div class="font-medium">Лента "Вдохновение"</div>
-                            <div class="text-sm glass-text-secondary">Смотрите, как другие пользователи достигают своих целей.</div>
-                        </div>
-                    </div>
-                </div>
-            </section>
-            
-            <!-- Вкладка: Уведомления (Notifications) -->
-            <section id="tab-notifications" class="tab-view hidden space-y-4">
-                <h1 class="text-2xl font-bold">Уведомления и Достижения</h1>
-                <div class="space-y-3">
-                    <!-- Достижение (Бейдж) -->
-                    <div class="glass-card p-4 rounded-xl flex items-center space-x-3 border-4" style="border-color: var(--color-accent);">
-                        <i data-lucide="trophy" class="w-7 h-7 text-yellow-400"></i>
-                        <div>
-                            <div class="font-medium" style="color: var(--color-accent);">Новый Уровень!</div>
-                            <div class="text-sm glass-text-secondary">Поздравляем! Вы достигли Уровня 1 и разблокировали "Модуль привычек".</div>
-                            <div class="text-xs mt-1 glass-text-secondary">01.01.2025, 14:30</div>
-                        </div>
-                    </div>
-                    <!-- Обычное уведомление (Заглушка) -->
-                    <div class="glass-card p-4 rounded-xl flex items-center space-x-3">
-                        <i data-lucide="bell" class="w-5 h-5" style="color: var(--color-primary);"></i>
-                        <div>
-                            <div class="font-medium">Напоминание о тренировке</div>
-                            <div class="text-sm glass-text-secondary">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor.</div>
-                            <div class="text-xs mt-1 glass-text-secondary">02.01.2025, 18:00</div>
-                        </div>
-                    </div>
-                    <!-- Обычное уведомление (Заглушка) -->
-                    <div class="glass-card p-4 rounded-xl flex items-center space-x-3">
-                        <i data-lucide="clock" class="w-5 h-5 glass-text-secondary"></i>
-                        <div>
-                            <div class="font-medium">Начало нового дня</div>
-                            <div class="text-sm glass-text-secondary">Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.</div>
-                            <div class="text-xs mt-1 glass-text-secondary">03.01.2025, 08:00</div>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            <!-- Вкладка: Профиль (Profile) -->
-            <section id="tab-profile" class="tab-view hidden space-y-4">
-                <h1 class="text-2xl font-bold mb-4">Профиль</h1>
-                
-                <!-- Общая информация -->
-                <div class="glass-card p-4 rounded-xl text-center">
-                    <img src="https://placehold.co/80x80/4CAF50/FFFFFF?text=A" alt="Аватар" class="w-20 h-20 rounded-full border-4 mx-auto mb-3" style="border-color: var(--color-primary);">
-                    <div class="text-xl font-bold">Имя Пользователя</div>
-                    <div class="text-sm glass-text-secondary">Уровень <span id="profile-level" class="font-bold" style="color: var(--color-accent);">1</span> | Стрик <span id="profile-streak" class="font-bold" style="color: var(--color-accent);">0</span></div>
-                </div>
-
-                <!-- Блок Описания и Целей (Заглушка) -->
-                <div class="glass-card p-4 rounded-xl space-y-3">
-                    <h2 class="text-lg font-semibold border-b pb-2" style="border-color: var(--color-card-border);">Обо мне и Целях</h2>
-                    <p class="text-sm glass-text-secondary">
-                        <span style="color: var(--color-primary);" class="font-bold">Цель:</span> Улучшить качество сна (7.5 часов) и поддерживать ежедневный стрик. 
-                        <br><br>
-                        <span style="color: var(--color-accent);" class="font-bold">Привычки:</span> Пить 2л воды, 10к шагов, 15 мин медитации. 
-                    </p>
-                    <button class="w-full text-center text-sm font-medium py-2 rounded-lg transition hover:opacity-80 active:scale-95" style="color: var(--color-primary); background-color: var(--color-card-border);" onclick="alertMessage('Редактирование пока недоступно')">Редактировать Профиль</button>
-                </div>
-                
-                <!-- Расширенная статистика здоровья (Заглушка) -->
-                <div class="grid grid-cols-2 gap-3">
-                    <div class="glass-card p-4 rounded-xl text-center">
-                        <i data-lucide="footprints" class="w-6 h-6 mx-auto text-blue-400 mb-1"></i>
-                        <div class="text-sm glass-text-secondary">Всего Шагов (lorem)</div>
-                        <div class="text-xl font-bold">12 458</div>
-                    </div>
-                    <div class="glass-card p-4 rounded-xl text-center">
-                        <i data-lucide="coffee" class="w-6 h-6 mx-auto text-amber-500 mb-1"></i>
-                        <div class="text-sm glass-text-secondary">Калории (avg) (ipsum)</div>
-                        <div class="text-xl font-bold">1950</div>
-                    </div>
-                    <div class="glass-card p-4 rounded-xl text-center">
-                        <i data-lucide="bed" class="w-6 h-6 mx-auto text-indigo-400 mb-1"></i>
-                        <div class="text-sm glass-text-secondary">Средний Сон (dolor)</div>
-                        <div class="text-xl font-bold">6ч 45м</div>
-                    </div>
-                    <div class="glass-card p-4 rounded-xl text-center">
-                        <i data-lucide="zap" class="w-6 h-6 mx-auto text-red-500 mb-1"></i>
-                        <div class="text-sm glass-text-secondary">XP Всего (sit amet)</div>
-                        <div class="text-xl font-bold">1200</div>
-                    </div>
-                </div>
-
-                <!-- Блок Выбора Темы -->
-                <div class="glass-card p-4 rounded-xl space-y-3">
-                    <h2 class="text-lg font-semibold" style="color: var(--color-primary);">Настройки Темы</h2>
-                    <div class="flex space-x-4">
-                        <button onclick="setTheme('green')" class="w-1/3 p-3 rounded-xl border-2 hover:opacity-80 transition active:scale-95" id="theme-green" style="border-color: #4CAF50; background-color: rgba(76, 175, 80, 0.2);">Зеленая</button>
-                        <button onclick="setTheme('blue')" class="w-1/3 p-3 rounded-xl border-2 hover:opacity-80 transition active:scale-95" id="theme-blue" style="border-color: #58C9F8; background-color: rgba(88, 201, 248, 0.2);">Синяя</button>
-                        <button onclick="setTheme('pink')" class="w-1/3 p-3 rounded-xl border-2 hover:opacity-80 transition active:scale-95" id="theme-pink" style="border-color: #D81B60; background-color: rgba(216, 27, 96, 0.2); color: var(--color-text-base);">Розовая</button>
-                    </div>
-                    <p class="text-xs glass-text-secondary">Выберите тему для максимального психологического комфорта.</p>
-                </div>
-
-            </section>
-            
-            <!-- Вкладка: Добавить (Modal) - Контент для центральной кнопки -->
-            <div id="add-modal" class="hidden fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4 transition-opacity duration-300 opacity-0" onclick="if(event.target.id === 'add-modal') hideModal('add-modal')">
-                <div class="glass-card p-6 rounded-2xl w-full max-w-sm transform scale-95 opacity-0 transition-all duration-300" id="add-modal-content">
-                    <h2 class="text-2xl font-bold mb-4 text-center">Что добавить?</h2>
-                    <div class="space-y-3">
-                        <button onclick="addWater(500); hideModal('add-modal')" class="w-full flex items-center justify-center p-3 rounded-xl glass-card hover:bg-white/10 active:scale-[0.98] transition" style="border-color: var(--color-primary); color: var(--color-primary);">
-                            <i data-lucide="droplet" class="w-5 h-5 mr-3"></i> Вода (+500 мл)
-                        </button>
-                        <button onclick="alertMessage('Добавить Шаги'); hideModal('add-modal')" class="w-full flex items-center justify-center p-3 rounded-xl glass-card border-blue-400/50 bg-white/10 hover:bg-white/15 active:scale-[0.98] transition">
-                            <i data-lucide="footprints" class="w-5 h-5 mr-3 text-blue-400"></i> Шаги
-                        </button>
-                        <button onclick="alertMessage('Добавить Сон'); hideModal('add-modal')" class="w-full flex items-center justify-center p-3 rounded-xl glass-card border-indigo-400/50 bg-white/10 hover:bg-white/15 active:scale-[0.98] transition">
-                            <i data-lucide="moon" class="w-5 h-5 mr-3 text-indigo-400"></i> Сон / Заметка
-                        </button>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Custom Alert Message Box -->
-            <div id="message-box" class="fixed bottom-24 left-1/2 -translate-x-1/2 p-3 px-5 bg-white/15 backdrop-blur-lg rounded-full text-sm font-medium text-white shadow-xl transition-all duration-500 opacity-0 pointer-events-none z-50">
-                Сообщение
-            </div>
-
-        </main>
+        <dl class="modal__meta">
+          <div class="modal__meta-row">
+            <dt>Стек</dt>
+            <dd>
+              <ul class="modal__stack" id="modalStack"></ul>
+            </dd>
+          </div>
+          <div class="modal__meta-row" id="modalLinksRow">
+            <dt>Ссылки</dt>
+            <dd>
+              <div class="modal__links" id="modalLinks"></div>
+            </dd>
+          </div>
+        </dl>
+      </div>
     </div>
+  </dialog>
 
-    <!-- ---------------------------- -->
-    <!-- 3. Нижняя Панель Навигации -->
-    <!-- ---------------------------- -->
-    <nav class="fixed bottom-0 w-full max-w-md mx-auto glass-card bottom-nav z-30 flex justify-around items-center rounded-t-2xl px-2">
-        
-        <!-- Навигационные элементы -->
-        <button id="nav-home" onclick="switchTab('home')" class="nav-item flex flex-col items-center justify-center text-xs glass-text-secondary transition-all duration-300 active:scale-90">
-            <i data-lucide="home" class="w-6 h-6"></i>
-            <span class="mt-1">Главная</span>
-        </button>
-        
-        <button id="nav-search" onclick="switchTab('search')" class="nav-item flex flex-col items-center justify-center text-xs glass-text-secondary transition-all duration-300 active:scale-90">
-            <i data-lucide="search" class="w-6 h-6"></i>
-            <span class="mt-1">Поиск</span>
-        </button>
-        
-        <!-- Центральная кнопка "+" -->
-        <button onclick="showModal('add-modal')" class="nav-item-plus fixed rounded-full flex items-center justify-center transform active:scale-90 transition-all duration-300">
-            <i data-lucide="plus" class="w-8 h-8 text-white stroke-[3px]"></i>
-        </button>
-        <div class="w-14 h-14"></div> <!-- Заполнитель для центральной кнопки -->
-
-        <button id="nav-notifications" onclick="switchTab('notifications')" class="nav-item flex flex-col items-center justify-center text-xs glass-text-secondary transition-all duration-300 active:scale-90">
-            <i data-lucide="bell" class="w-6 h-6"></i>
-            <span class="mt-1">Увед.</span>
-        </button>
-
-        <button id="nav-profile" onclick="switchTab('profile')" class="nav-item flex flex-col items-center justify-center text-xs glass-text-secondary transition-all duration-300 active:scale-90">
-            <i data-lucide="user" class="w-6 h-6"></i>
-            <span class="mt-1">Профиль</span>
-        </button>
-
-    </nav>
-    
-    <script>
-        // Инициализация данных пользователя
-        let userData = {
-            level: 1,
-            xp: 0,
-            xpToNextLevel: 1000,
-            streak: 0,
-            waterGoal: 2000,
-            waterCurrent: 0,
-            theme: 'green', // Добавляем поле для темы
-            // НОВОЕ ПОЛЕ: Список привычек
-            habits: [
-                { id: 1, name: "Прочитать 20 страниц", xp: 50, icon: "book-open", done: false, color: "text-amber-400" },
-                { id: 2, name: "Сделать 10 отжиманий", xp: 100, icon: "dumbbell", done: false, color: "text-red-400" },
-                { id: 3, name: "Медитация (10 минут)", xp: 75, icon: "brain", done: false, color: "text-purple-400" }
-            ],
-            // Дата последнего обновления стрик/привычек (для симуляции ежедневного сброса)
-            lastResetDate: new Date().toDateString()
-        };
-
-        let activeTab = 'home';
-        const XP_PER_WATER = 10;
-        const STAR_COUNT = 50;
-        
-        /**
-         * Сохраняет данные в локальное хранилище.
-         */
-        function saveData() {
-            localStorage.setItem('vitaFlowUserData', JSON.stringify(userData));
-            localStorage.setItem('vitaFlowTheme', userData.theme); // Сохраняем тему отдельно
-        }
-
-        /**
-         * Загружает данные из локального хранилища.
-         */
-        function loadData() {
-            const savedData = localStorage.getItem('vitaFlowUserData');
-            if (savedData) {
-                try {
-                    const loadedData = JSON.parse(savedData);
-                    Object.keys(userData).forEach(key => {
-                        if (loadedData.hasOwnProperty(key)) {
-                            userData[key] = loadedData[key];
-                        }
-                    });
-                } catch (e) {
-                    console.error("Error loading data:", e);
-                }
-            }
-            // Загрузка темы
-            const savedTheme = localStorage.getItem('vitaFlowTheme');
-            if (savedTheme) {
-                userData.theme = savedTheme;
-            }
-        }
-        
-        /**
-         * Проверяет и сбрасывает ежедневные счетчики (вода, привычки) при смене дня.
-         */
-        function checkAndResetDaily() {
-            const today = new Date().toDateString();
-            if (userData.lastResetDate !== today) {
-                // Это новый день
-                
-                // 1. Сброс воды
-                userData.waterCurrent = 0;
-                
-                // 2. Сброс привычек и проверка стрик
-                let allHabitsDoneYesterday = true;
-                userData.habits.forEach(habit => {
-                    if (habit.done) {
-                        habit.done = false; // Сброс
-                    } else {
-                        // Если хотя бы одна привычка была не выполнена, стрик сгорает
-                        // В простейшей симуляции не будем сбрасывать стрик, пока не добавим реальный учет дней
-                        // В реальном приложении здесь будет логика проверки, был ли вход вчера.
-                        // Для этой симуляции просто сбрасываем привычки
-                    }
-                });
-                
-                // 3. Обновление даты последнего сброса
-                userData.lastResetDate = today;
-
-                alertMessage("Счетчики сброшены! Начинаем новый день.", 4000);
-            }
-        }
-
-        /**
-         * Показывает всплывающее сообщение (замена alert).
-         */
-        function alertMessage(message, duration = 3000) {
-            const box = document.getElementById('message-box');
-            // Установка цвета сообщения в зависимости от темы
-            let color = userData.theme === 'pink' ? 'var(--color-text-base)' : 'white'; 
-
-            box.textContent = message;
-            box.style.opacity = '1';
-            box.style.bottom = '96px';
-            box.style.color = color;
-            
-            setTimeout(() => {
-                box.style.opacity = '0';
-                box.style.bottom = '24px';
-            }, duration);
-        }
-
-        // ------------------
-        // Функции Трекинга и Геймификации
-        // ------------------
-        
-        /**
-         * Обновляет прогресс XP и уровень.
-         */
-        function gainXP(amount) {
-            if (amount > 0) {
-                userData.xp += amount;
-                if (amount > 0) {
-                    alertMessage(`+${amount} XP!`);
-                }
-            }
-            
-            // Проверка на повышение уровня
-            while (userData.xp >= userData.xpToNextLevel) {
-                userData.xp -= userData.xpToNextLevel; 
-                userData.level += 1; 
-                userData.xpToNextLevel = Math.round(userData.xpToNextLevel * 1.5); 
-                alertMessage(`🎉 Вы достигли Уровня ${userData.level}!`, 5000);
-            }
-
-            const progressPercent = (userData.xp / userData.xpToNextLevel) * 100;
-
-            // Обновление UI
-            document.getElementById('xp-level-display').textContent = userData.level;
-            document.getElementById('xp-current').textContent = userData.xp;
-            document.getElementById('xp-next-level').textContent = userData.xpToNextLevel;
-            document.getElementById('xp-progress-bar').style.width = `${progressPercent}%`;
-
-            document.getElementById('user-level').textContent = userData.level;
-            document.getElementById('user-streak').innerHTML = `🔥 ${userData.streak} Стрик`;
-
-            saveData();
-        }
-
-        /**
-         * Обновляет прогресс трекинга воды.
-         */
-        function updateWaterProgress() {
-            const progress = Math.min(100, (userData.waterCurrent / userData.waterGoal) * 100);
-            const angle = (progress / 100) * 360;
-            
-            const circle = document.getElementById('water-progress-circle');
-            const text = document.getElementById('water-progress-text');
-            const currentAmount = document.getElementById('water-current-amount');
-
-            // Используем requestAnimationFrame для плавного обновления конического градиента
-            circle.style.setProperty('--progress-angle', `${angle}deg`);
-            text.textContent = `${Math.round(progress)}%`;
-            currentAmount.textContent = userData.waterCurrent;
-            
-            if (progress >= 100) {
-                circle.classList.add('animate-pulse');
-            } else {
-                circle.classList.remove('animate-pulse');
-            }
-
-            saveData();
-        }
-
-        /**
-         * Добавляет воду и начисляет XP.
-         */
-        function addWater(amount) {
-            userData.waterCurrent += amount;
-            gainXP(XP_PER_WATER); 
-            updateWaterProgress();
-            alertMessage(`Добавлено ${amount} мл воды.`);
-        }
-        
-        // ------------------
-        // Функции Привычек
-        // ------------------
-
-        /**
-         * Переключает состояние выполнения привычки и начисляет/отнимает XP.
-         */
-        function toggleHabit(habitId) {
-            const habit = userData.habits.find(h => h.id === habitId);
-            if (!habit) return;
-
-            if (!habit.done) {
-                // Отмечаем как выполненное
-                habit.done = true;
-                gainXP(habit.xp);
-                alertMessage(`Привычка "${habit.name}" выполнена! (+${habit.xp} XP)`);
-            } else {
-                // Отменяем выполнение (бонус XP должен отмениться)
-                habit.done = false;
-                // Не будем отнимать XP в этой симуляции, чтобы не усложнять логику,
-                // но в реальном приложении это необходимо.
-                alertMessage(`Выполнение привычки "${habit.name}" отменено.`, 3000);
-            }
-
-            saveData();
-            renderHabits(); // Перерисовываем список
-        }
-
-        /**
-         * Отображает список привычек на главной странице.
-         */
-        function renderHabits() {
-            const listContainer = document.getElementById('habits-list');
-            if (!listContainer) return;
-            
-            listContainer.innerHTML = ''; // Очистка
-            
-            userData.habits.forEach(habit => {
-                const habitCard = document.createElement('div');
-                habitCard.className = `glass-card p-4 rounded-xl flex items-center justify-between transition-all duration-300 transform active:scale-[0.99] cursor-pointer ${habit.done ? 'opacity-80' : 'hover:bg-white/10'}`;
-                habitCard.onclick = () => toggleHabit(habit.id);
-
-                habitCard.innerHTML = `
-                    <div class="flex items-center space-x-3">
-                        <i data-lucide="${habit.icon}" class="w-6 h-6 ${habit.color}"></i>
-                        <div>
-                            <div class="font-medium ${habit.done ? 'line-through glass-text-secondary' : ''}" style="color: ${habit.done ? 'var(--color-text-secondary)' : 'var(--color-text-base)'};">
-                                ${habit.name}
-                            </div>
-                            <div class="text-xs glass-text-secondary">
-                                +${habit.xp} XP ${habit.done ? ' | Выполнено' : ''}
-                            </div>
-                        </div>
-                    </div>
-                    <!-- Кнопка/Индикатор выполнения -->
-                    <button class="habit-toggle w-8 h-8 rounded-full flex items-center justify-center p-1 ${habit.done ? 'done' : ''}">
-                        <i data-lucide="check" class="w-5 h-5 transition-all" style="color: ${habit.done ? 'var(--color-bg-dark)' : 'transparent'};"></i>
-                    </button>
-                `;
-                listContainer.appendChild(habitCard);
-            });
-            
-            // Перерисовываем иконки Lucide внутри динамически добавленного контента
-            lucide.createIcons();
-        }
-
-        
-        // ------------------
-        // Функции Тем
-        // ------------------
-        
-        /**
-         * Устанавливает выбранную тему.
-         */
-        function setTheme(themeName) {
-            const body = document.body;
-            
-            // Удаляем старые классы темы
-            body.classList.remove('blue-theme', 'pink-theme');
-            
-            // Добавляем новый класс темы и обновляем данные
-            if (themeName === 'blue') {
-                body.classList.add('blue-theme');
-            } else if (themeName === 'pink') {
-                body.classList.add('pink-theme');
-            }
-            userData.theme = themeName;
-            
-            // Обновляем состояние кнопок выбора темы
-            ['green', 'blue', 'pink'].forEach(name => {
-                const btn = document.getElementById(`theme-${name}`);
-                if (btn) {
-                    if (name === themeName) {
-                        btn.classList.add('font-bold');
-                        btn.style.borderWidth = '2px';
-                    } else {
-                        btn.classList.remove('font-bold');
-                        btn.style.borderWidth = '1px'; 
-                    }
-                }
-            });
-
-            // Перерисовываем иконки и список привычек, чтобы обновились цвета
-            lucide.createIcons();
-            renderHabits();
-            saveData();
-            
-            // Обновляем прогресс воды, чтобы цвет градиента применился
-            updateWaterProgress();
-        }
-
-
-        // ------------------
-        // Анимация Падающих Звезд (Falling Stars)
-        // ------------------
-        function generateStars() {
-            const container = document.getElementById('star-container');
-            if (!container) return;
-
-            container.innerHTML = ''; 
-
-            for (let i = 0; i < STAR_COUNT; i++) {
-                const star = document.createElement('div');
-                star.classList.add('star');
-                
-                const size = Math.random() * 2 + 1; 
-                const duration = Math.random() * 10 + 10; 
-                const delay = Math.random() * 20; 
-                
-                star.style.width = `${size}px`;
-                star.style.height = `${size}px`;
-                star.style.left = `${Math.random() * 100}vw`;
-                star.style.top = `${Math.random() * 100}vh`; 
-                star.style.animationDuration = `${duration}s`;
-                star.style.animationDelay = `-${delay}s`; 
-                
-                star.style.boxShadow = `0 0 ${size}px 0.5px rgba(255, 255, 255, 0.7)`; 
-
-                container.appendChild(star);
-            }
-        }
-        
-        // ------------------
-        // Навигация и Модальные окна
-        // ------------------
-
-        /**
-         * Переключает активную вкладку.
-         */
-        function switchTab(tabName) {
-            // Скрытие всех вкладок
-            document.querySelectorAll('.tab-view').forEach(view => {
-                view.style.opacity = '0';
-                view.style.display = 'none';
-            });
-
-            // Сброс активного состояния на всех элементах навигации
-            document.querySelectorAll('.nav-item').forEach(item => {
-                item.classList.remove('nav-item-active');
-                item.children[0].style.color = 'var(--color-text-secondary)'; 
-                item.children[1].style.color = 'var(--color-text-secondary)'; 
-            });
-
-            // Отображение новой вкладки с анимацией
-            const newView = document.getElementById(`tab-${tabName}`);
-            if (newView) {
-                newView.style.display = 'block';
-                setTimeout(() => {
-                    newView.style.opacity = '1';
-                }, 10);
-            }
-            
-            // Установка активного состояния на элемент навигации
-            const navElement = document.getElementById(`nav-${tabName}`);
-            if (navElement) {
-                navElement.classList.add('nav-item-active');
-                navElement.children[0].style.color = 'var(--color-primary)';
-                navElement.children[1].style.color = 'var(--color-primary)'; 
-            }
-            
-            activeTab = tabName;
-            
-            // Специальное обновление для Профиля
-            if (tabName === 'profile') {
-                document.getElementById('profile-level').textContent = userData.level;
-                document.getElementById('profile-streak').textContent = userData.streak;
-            }
-        }
-        
-        /**
-         * Показывает модальное окно.
-         */
-        function showModal(modalId) {
-            const modal = document.getElementById(modalId);
-            const modalContent = document.getElementById(`${modalId}-content`);
-
-            modal.classList.remove('hidden');
-            // Задержка для применения background
-            setTimeout(() => {
-                modal.style.opacity = '1';
-                modalContent.style.transform = 'scale(1)';
-                modalContent.style.opacity = '1';
-            }, 10);
-        }
-
-        /**
-         * Скрывает модальное окно.
-         */
-        function hideModal(modalId) {
-            const modal = document.getElementById(modalId);
-            const modalContent = document.getElementById(`${modalId}-content`);
-
-            modal.style.opacity = '0';
-            modalContent.style.transform = 'scale(0.95)';
-            modalContent.style.opacity = '0';
-            setTimeout(() => {
-                modal.classList.add('hidden');
-            }, 300);
-        }
-
-        /**
-         * Инициализация приложения
-         */
-        function init() {
-            // 1. Загружаем данные из хранилища
-            loadData();
-            
-            // 2. Проверяем и сбрасываем ежедневные счетчики
-            checkAndResetDaily();
-
-            // 3. Применяем сохраненную тему (также вызывает lucide.createIcons() и updateWaterProgress() и renderHabits())
-            setTheme(userData.theme); 
-            
-            // 4. Инициализируем UI XP, уровень и стрик без добавления XP
-            gainXP(0); 
-            
-            // 5. Генерируем звезды
-            generateStars(); 
-            
-            // 6. Инициализация вкладки Home
-            switchTab('home');
-        }
-
-        // ------------------
-        // Инициализация по загрузке окна
-        // ------------------
-        window.onload = init;
-
-        // Экспортируем функции для доступа из HTML
-        window.addWater = addWater;
-        window.switchTab = switchTab;
-        window.alertMessage = alertMessage;
-        window.showModal = showModal;
-        window.hideModal = hideModal;
-        window.setTheme = setTheme;
-        window.toggleHabit = toggleHabit; // Экспортируем новую функцию для привычек
-
-    </script>
+  <script type="module" src="./js/app.js"></script>
 </body>
+
 </html>
