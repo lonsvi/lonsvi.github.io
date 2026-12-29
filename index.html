@@ -45,6 +45,7 @@
   </script>
 
   <link rel="stylesheet" href="./css/style.css" />
+  <link rel="stylesheet" href="./css/studio.css" />
 </head>
 
 <body>
@@ -85,78 +86,50 @@
   </header>
 
   <main id="top">
-    <!-- Hero -->
-    <section class="hero container">
-      <div class="hero__meta">
-        <span>Сергей — lonsvi</span>
-        <span>Портфолио / <span data-count="projects">17</span> проектов</span>
-        <span class="status-live">Open to collaborations</span>
-      </div>
-
-      <div class="hero__grid">
-        <div class="hero__main">
-          <h1 class="hero__title"><span class="hero-reveal">Лонсви</span></h1>
-
-          <div class="hero__lead-row hero-stagger">
-            <span class="mono-label">01 // Профиль</span>
-            <p class="hero__subtitle">
-              Full-Stack &amp; Desktop разработчик, AI-инженер. Создаю десктопные и мобильные приложения, локальные
-              ИИ-инструменты, веб-сервисы и системы автоматизации.
-            </p>
-          </div>
-
-          <p class="hero__stack hero-stagger">
-            C# / .NET / WPF / Kotlin / Jetpack Compose / Python / TypeScript / React / Ollama / PHP
-          </p>
-
-          <div class="hero__actions hero-stagger">
-            <a class="btn btn--primary" href="#projects" data-spotlight>
-              <span>Смотреть проекты</span>
-              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
-                stroke-linejoin="round" aria-hidden="true">
-                <path d="M4 10h12M11 5l5 5-5 5"></path>
-              </svg>
-            </a>
-            <a class="link-editorial" href="#contact">
-              <span>Связаться</span>
-              <span class="link-editorial__arrow" aria-hidden="true">→</span>
-            </a>
-          </div>
+    <section class="studio" aria-label="Портфолио Сергея Лонсви">
+      <div class="drawing">
+        <div class="drawing-top">
+          <span>01 / Сергей Лонсви</span>
+          <span>Избранные работы</span>
+          <a href="#contact">Связаться ↗</a>
         </div>
-
-        <div class="hero-stack" id="heroStack" data-reveal>
-          <span class="crosshair crosshair--tl" aria-hidden="true">+</span>
-          <span class="crosshair crosshair--tr" aria-hidden="true">+</span>
-          <span class="crosshair crosshair--bl" aria-hidden="true">+</span>
-          <span class="crosshair crosshair--br" aria-hidden="true">+</span>
-
-          <div class="hero-stack__inner">
-            <button type="button" class="stage-fig stage-fig--back-left" data-open-project="loncontext-v2"
-              aria-label="Открыть LonContext v2">
-              <span class="stage-fig__cap">FIG.02 — LonContext</span>
-              <div class="stage-fig__frame">
-                <img src="./assets/projects/loncontext/sheet-buildings.webp" alt="LonContext v2" loading="eager"
-                  decoding="async" />
-              </div>
-            </button>
-
-            <button type="button" class="stage-fig stage-fig--back-right" data-open-project="between-the-lines"
-              aria-label="Открыть Between the lines">
-              <span class="stage-fig__cap">FIG.03 — Between the lines</span>
-              <div class="stage-fig__frame">
-                <img src="./assets/projects/between-the-lines/bg-night.webp" alt="Between the lines" loading="eager"
-                  decoding="async" />
-              </div>
-            </button>
-
-            <button type="button" class="stage-fig stage-fig--front" data-open-project="trace"
-              aria-label="Открыть Trace">
-              <span class="stage-fig__cap">FIG.01 — Trace</span>
-              <div class="stage-fig__frame stage-fig__frame--phone">
-                <img src="./assets/projects/trace/analytics.webp" alt="Trace" loading="eager" decoding="async" />
-              </div>
-            </button>
+        <h1 aria-label="Лонсви"><svg viewBox="0 0 1000 164" aria-hidden="true"><text x="-10" y="156" textLength="1028" lengthAdjust="spacingAndGlyphs">LONSVI</text></svg></h1>
+        <div class="assembly">
+          <svg class="guides" viewBox="0 0 1000 380" fill="none" stroke="currentColor" aria-hidden="true">
+            <path d="M0 45H1000M0 343H1000M35 0V380M965 0V380M500 0V380" stroke-dasharray="3 5"/>
+            <path d="M27 45H43M35 37V53M957 45H973M965 37V53M27 343H43M35 335V351M957 343H973M965 335V351"/>
+            <path d="M35 220H0V140H35M965 140H1000V220H965M368 343V374H632V343M368 368V380M632 368V380"/>
+            <circle cx="500" cy="186" r="181" stroke-dasharray="2 6"/>
+          </svg>
+          <div class="notes" aria-hidden="true">
+            <span>01 / Сцена</span><span>02 / Карта</span><span>03 / Android</span>
           </div>
+          <button type="button" class="pane story" data-open-project="between-the-lines" aria-label="Открыть Between the lines">
+            <span class="glazing">
+              <span class="window-bar"><i></i>Between the lines<span>↗</span></span>
+              <img src="./assets/projects/between-the-lines/bg-rain.webp" alt="" draggable="false">
+            </span>
+            <span class="legend">01 / Визуальная новелла</span>
+          </button>
+          <button type="button" class="pane map" data-open-project="loncontext-v2" aria-label="Открыть LonContext v2">
+            <span class="glazing">
+              <span class="window-bar"><i></i>LonContext v2<span>↗</span></span>
+              <img src="./assets/projects/loncontext-v2/shot-1.webp" alt="" draggable="false">
+            </span>
+            <span class="legend">02 / ГИС • Desktop</span>
+          </button>
+          <button type="button" class="pane phone" data-open-project="trace" aria-label="Открыть Trace">
+            <span class="glazing">
+              <span class="window-bar"><i></i>Trace<span>↗</span></span>
+              <img src="./assets/projects/trace/analytics.webp" alt="" draggable="false">
+            </span>
+            <span class="legend">03 / Android</span>
+          </button>
+        </div>
+        <div class="drawing-bottom">
+          <p>Full-Stack &amp; Desktop разработчик<br>и AI-инженер</p>
+          <span aria-hidden="true">↓</span>
+          <a href="#projects" class="btn btn--primary">Все проекты <span data-count="projects">18</span> ↗</a>
         </div>
       </div>
     </section>

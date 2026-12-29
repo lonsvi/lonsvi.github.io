@@ -681,12 +681,18 @@ function initModal() {
   }
 }
 
-// ── Single Global Cursor FX (Grid ::after Flashlight + Crosshairs + Card Glow) ─
+// ── Single Global Cursor FX (Crosshairs + Card Glow) ─
 function initCursorFX() {
   if (!finePointer() || reducedMotion()) return;
 
-  const pageGrid = document.getElementById('pageGrid');
-  if (!pageGrid) return;
+  const studio = document.querySelector('.studio');
+  let inStudio = !!studio && 'IntersectionObserver' in window;
+  if (inStudio) {
+    new IntersectionObserver(([entry]) => {
+      inStudio = entry.isIntersecting;
+      if (inStudio) clearCrosshairs();
+    }).observe(studio);
+  }
 
   const CROSSHAIR_RADIUS = 140;
   let rafId = null;
@@ -708,17 +714,7 @@ function initCursorFX() {
     rafId = null;
     if (!cursorInside) return;
 
-    // 1. Coordinates relative to #pageGrid container (non-fixed, stays locked on scroll)
-    const gridRect = pageGrid.getBoundingClientRect();
-    const gx = lastClientX - gridRect.left;
-    const gy = lastClientY - gridRect.top;
-    pageGrid.style.setProperty('--mx', `${gx}px`);
-    pageGrid.style.setProperty('--my', `${gy}px`);
-    if (!pageGrid.classList.contains('has-cursor')) {
-      pageGrid.classList.add('has-cursor');
-    }
-
-    // 2. Local coordinates for hovered card / control border glow
+    if (inStudio) return;
     const elUnder = lastTarget || document.elementFromPoint(lastClientX, lastClientY);
     const spot = elUnder?.closest?.('[data-spotlight]');
     if (spot) {
@@ -727,7 +723,7 @@ function initCursorFX() {
       spot.style.setProperty('--my', `${lastClientY - rect.top}px`);
     }
 
-    // 3. Crosshair "+" proximity in #pageGrid coordinate space (radius ~140px)
+    // Crosshair proximity in viewport coordinates (radius ~140px)
     const nextActive = new Set();
     const vh = window.innerHeight;
     for (let i = 0; i < crosshairNodes.length; i++) {
@@ -740,10 +736,10 @@ function initCursorFX() {
         }
         continue;
       }
-      const cx = rect.left + rect.width * 0.5 - gridRect.left;
-      const cy = rect.top + rect.height * 0.5 - gridRect.top;
-      const dx = gx - cx;
-      const dy = gy - cy;
+      const cx = rect.left + rect.width * 0.5;
+      const cy = rect.top + rect.height * 0.5;
+      const dx = lastClientX - cx;
+      const dy = lastClientY - cy;
       const distSq = dx * dx + dy * dy;
       if (distSq < CROSSHAIR_RADIUS * CROSSHAIR_RADIUS) {
         const t = 1 - Math.sqrt(distSq) / CROSSHAIR_RADIUS;
@@ -794,31 +790,11 @@ function initCursorFX() {
       cancelAnimationFrame(rafId);
       rafId = null;
     }
-    pageGrid.classList.remove('has-cursor');
     clearCrosshairs();
   };
 
   document.documentElement.addEventListener('pointerleave', handleLeave);
   window.addEventListener('blur', handleLeave);
-}
-
-// ── Hero 3D Parallax Tilt ────────────────────────────────────────────────────
-function initHeroTilt() {
-  const stage = document.getElementById('heroStack');
-  if (!stage || !finePointer() || reducedMotion()) return;
-
-  stage.addEventListener('pointermove', (e) => {
-    const rect = stage.getBoundingClientRect();
-    const x = (e.clientX - rect.left) / rect.width;
-    const y = (e.clientY - rect.top) / rect.height;
-    stage.style.setProperty('--ry', `${((x - 0.5) * 10).toFixed(2)}deg`);
-    stage.style.setProperty('--rx', `${(-(y - 0.5) * 8).toFixed(2)}deg`);
-  });
-
-  stage.addEventListener('pointerleave', () => {
-    stage.style.setProperty('--ry', '0deg');
-    stage.style.setProperty('--rx', '0deg');
-  });
 }
 
 // ── Scroll Reveal (with Staggered Groups) ────────────────────────────────────
@@ -853,6 +829,7 @@ function initReveal() {
 
 // ── Scroll Progress Hairline ─────────────────────────────────────────────────
 function initScrollProgress() {
+  if (CSS.supports('animation-timeline: scroll()')) return;
   const bar = document.getElementById('scrollProgress');
   if (!bar) return;
 
@@ -940,7 +917,6 @@ renderFilters();
 renderProjects(true);
 initModal();
 initCursorFX();
-initHeroTilt();
 initReveal();
 initScrollProgress();
 initSectionObservers();
